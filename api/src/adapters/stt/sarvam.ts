@@ -1,6 +1,5 @@
-import 'server-only';
-import { AppError } from '@/lib/errors';
-import type { TranscribeOptions, Transcriber } from './types';
+import { AppError } from '../../lib/errors.js';
+import type { TranscribeOptions, Transcriber } from './types.js';
 
 /** Sarvam speech-to-text. Stub: the API call is added in the voice phase. */
 export class SarvamTranscriber implements Transcriber {

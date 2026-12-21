@@ -1,8 +1,7 @@
-import 'server-only';
-import { SarvamTranscriber } from './sarvam';
-import type { Transcriber } from './types';
+import { SarvamTranscriber } from './sarvam.js';
+import type { Transcriber } from './types.js';
 
-export type { SpeechLanguage, TranscribeOptions, Transcriber } from './types';
+export type { SpeechLanguage, TranscribeOptions, Transcriber } from './types.js';
 
 let instance: Transcriber | undefined;
 
