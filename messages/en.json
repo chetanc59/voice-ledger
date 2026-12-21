@@ -1,0 +1,68 @@
+{
+  "common": {
+    "appName": "Voice Ledger",
+    "appDescription": "Speak an entry. Your shop's khata, kept for you.",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "back": "Back",
+    "loading": "Loading…",
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "parties": "Parties",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Today",
+    "micIdle": "Tap and speak",
+    "micRecording": "Listening… tap to stop",
+    "micProcessing": "Understanding…",
+    "micError": "Could not hear that. Tap to try again",
+    "emptyTitle": "No entries yet",
+    "emptyDescription": "Say something like “Ramesh ko 500 ka maal udhaar diya”.",
+    "voiceComingSoon": "Voice entry arrives in the next update."
+  },
+  "balance": {
+    "title": "Balance",
+    "receivable": "You will get",
+    "payable": "You will give"
+  },
+  "parties": {
+    "title": "Parties",
+    "emptyTitle": "No parties yet",
+    "emptyDescription": "Customers and suppliers appear here after your first entry.",
+    "detailTitle": "Party",
+    "detailEmpty": "No entries for this party yet."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageHint": "Changes the app language. Speak in any language.",
+    "languageSaved": "Language updated",
+    "languages": {
+      "en": "English",
+      "hi": "हिन्दी (Hindi)"
+    }
+  },
+  "auth": {
+    "title": "Welcome to Voice Ledger",
+    "subtitle": "Sign in to keep your ledger safe on every phone.",
+    "google": "Continue with Google",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailHint": "We will email you a sign-in link.",
+    "emailInvalid": "Enter a valid email address.",
+    "sendLink": "Send sign-in link",
+    "notAvailable": "Sign-in is not available yet."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This page does not exist or was moved.",
+    "goHome": "Go to home",
+    "genericTitle": "Something went wrong",
+    "genericDescription": "Please try again. Your saved entries are safe.",
+    "retry": "Try again"
+  }
+}
