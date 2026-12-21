@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatInr, paiseToRupees, parseRupeesToPaise } from './money';
+import { formatInr, paiseToRupees, parseRupeesToPaise } from './money.js';
 
 describe('formatInr', () => {
   it.each([
