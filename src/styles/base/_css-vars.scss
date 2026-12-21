@@ -1,0 +1,67 @@
+@use 'sass:map';
+@use 'abstracts' as *;
+
+// Emits every token map as CSS custom properties. A future dark theme only
+// needs a `[data-theme='dark'] { --color-…: …; }` block that re-points these.
+:root {
+  @each $name, $shades in $colors {
+    @each $shade, $value in $shades {
+      @if $shade == base {
+        --color-#{$name}: #{$value};
+      } @else {
+        --color-#{$name}-#{$shade}: #{$value};
+      }
+    }
+  }
+
+  @each $name, $value in $semantic-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  --font-family-base: #{$font-family-base};
+
+  @each $name, $value in $font-weights {
+    --font-weight-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $font-sizes {
+    --font-size-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $line-heights {
+    --line-height-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $border-widths {
+    --border-width-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $z-indices {
+    --z-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $durations {
+    --duration-#{$name}: #{$value};
+  }
+
+  --easing-standard: #{$easing-standard};
+
+  @each $name, $value in $sizes {
+    --size-#{$name}: #{$value};
+  }
+
+  --content-max-width: #{$content-max-width};
+  --touch-target-min: #{$touch-target-min};
+}

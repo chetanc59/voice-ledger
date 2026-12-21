@@ -1,0 +1,53 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use 'tokens' as t;
+
+@function require-token($map, $key, $name) {
+  @if not map.has-key($map, $key) {
+    @error 'Unknown #{$name} token `#{$key}`. Known: #{map.keys($map)}';
+  }
+
+  @return map.get($map, $key);
+}
+
+/// Spacing value from the 4px scale, e.g. `space(4)` -> 1rem.
+@function space($step) {
+  @return require-token(t.$spacing, $step, 'spacing');
+}
+
+/// Colour as a themeable CSS variable, e.g. `color(primary, 500)` -> var(--color-primary-500).
+/// Single-value colours omit the shade: `color(payable)`.
+@function color($name, $shade: base) {
+  $palette: require-token(t.$colors, $name, 'colour');
+
+  @if not map.has-key($palette, $shade) {
+    @error 'Colour `#{$name}` has no shade `#{$shade}`. Known: #{map.keys($palette)}';
+  }
+
+  @if $shade == base {
+    @return var(--color-#{$name});
+  }
+
+  @return var(--color-#{$name}-#{$shade});
+}
+
+/// Font size from the type scale, e.g. `font-size(lg)` -> 1.125rem.
+@function font-size($step) {
+  @return require-token(t.$font-sizes, $step, 'font-size');
+}
+
+@function line-height($name) {
+  @return require-token(t.$line-heights, $name, 'line-height');
+}
+
+@function radius($name) {
+  @return require-token(t.$radii, $name, 'radius');
+}
+
+@function z($layer) {
+  @return require-token(t.$z-indices, $layer, 'z-index');
+}
+
+@function size($name) {
+  @return require-token(t.$sizes, $name, 'size');
+}

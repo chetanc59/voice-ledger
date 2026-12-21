@@ -1,0 +1,71 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens' as t;
+@use 'functions' as f;
+
+/// Mobile-first media query: `@include breakpoint-up(md) { ... }`.
+@mixin breakpoint-up($name) {
+  @if not map.has-key(t.$breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Known: #{map.keys(t.$breakpoints)}';
+  }
+
+  @media (min-width: map.get(t.$breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Minimum 48x48 tap area.
+@mixin touch-target {
+  min-width: t.$touch-target-min;
+  min-height: t.$touch-target-min;
+}
+
+/// Visible keyboard focus indicator.
+@mixin focus-ring {
+  &:focus-visible {
+    outline: t.$focus-ring-width solid var(--color-focus-ring);
+    outline-offset: t.$focus-ring-offset;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: t.$hairline !important;
+  height: t.$hairline !important;
+  padding: 0 !important;
+  margin: calc(-1 * #{t.$hairline}) !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Font size with a matching line height. Larger sizes get tighter leading.
+@mixin text-style($step) {
+  font-size: f.font-size($step);
+
+  @if list.index((xl, 2xl, 3xl, 4xl), $step) {
+    line-height: f.line-height(tight);
+  } @else {
+    line-height: f.line-height(normal);
+  }
+}
+
+/// Wrap animations so they only run when the user has not asked for reduced motion.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin transition($properties...) {
+  transition-duration: map.get(t.$durations, base);
+  transition-property: $properties;
+  transition-timing-function: t.$easing-standard;
+}
