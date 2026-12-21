@@ -1,0 +1,73 @@
+@use 'abstracts' as *;
+
+.region {
+  position: fixed;
+  right: 0;
+  bottom: calc(#{size(bottom-nav)} + #{space(2)} + env(safe-area-inset-bottom));
+  left: 0;
+  z-index: z(toast);
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  align-items: center;
+  padding: 0 space(4);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: space(2);
+  align-items: center;
+  width: 100%;
+  max-width: size(toast-max-width);
+  padding: space(1) space(1) space(1) space(4);
+  border-radius: radius(lg);
+  background-color: color(neutral, 900);
+  color: color(neutral, 0);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+
+  @include motion-safe {
+    animation: toast-in var(--duration-base) var(--easing-standard);
+  }
+
+  &[data-tone='success'] {
+    background-color: color(success);
+  }
+
+  &[data-tone='danger'] {
+    background-color: color(danger);
+  }
+}
+
+.icon {
+  display: inline-flex;
+
+  svg {
+    width: size(icon-md);
+    height: size(icon-md);
+  }
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  font-size: font-size(sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.dismiss {
+  color: inherit;
+
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    opacity: 0.85;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(2)});
+  }
+}

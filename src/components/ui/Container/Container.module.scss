@@ -1,0 +1,8 @@
+@use 'abstracts' as *;
+
+.root {
+  width: 100%;
+  max-width: $content-max-width;
+  padding-inline: space(4);
+  margin-inline: auto;
+}

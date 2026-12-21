@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  align-items: center;
+  padding: space(8) space(4);
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: size(mic);
+  height: size(mic);
+  margin-bottom: space(2);
+  border-radius: radius(full);
+  background-color: color(primary, 50);
+  color: color(primary, 700);
+
+  svg {
+    width: size(icon-lg);
+    height: size(icon-lg);
+  }
+}
+
+.description {
+  max-width: 30ch;
+}
+
+.action {
+  margin-top: space(4);
+}
