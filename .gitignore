@@ -9,6 +9,10 @@ next-env.d.ts
 
 # production
 build/
+dist/
+
+# generated Prisma client (created by `prisma generate` on install)
+api/src/generated/
 
 # testing
 coverage/

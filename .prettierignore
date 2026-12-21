@@ -1,6 +1,7 @@
 pnpm-lock.yaml
 .next
 coverage
-public
-supabase/.temp
-supabase/config.jsonc
+dist
+web/public
+api/src/generated
+api/prisma/migrations/**/*.sql
