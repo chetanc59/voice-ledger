@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
-import { formatInr, type FormatInrOptions } from '@/lib/money';
+import { formatInr, type FormatInrOptions } from '@voice-ledger/shared';
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden';
 import styles from './AmountText.module.scss';
 

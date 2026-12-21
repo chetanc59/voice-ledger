@@ -6,8 +6,8 @@ import prettier from 'eslint-config-prettier/flat';
 const serverOnlyImports = {
   patterns: [
     {
-      group: ['@/server/*', '@/server/**', '@/lib/supabase/admin', '@/lib/env.server'],
-      message: 'Server-only code must not be imported from client components or hooks.',
+      group: ['next/headers', 'next/server'],
+      message: 'Client components and hooks must not import server-only Next.js APIs.',
     },
   ],
 };
@@ -30,5 +30,12 @@ export default defineConfig([
     files: ['src/components/**/*.{ts,tsx}', 'src/hooks/**/*.{ts,tsx}'],
     rules: { 'no-restricted-imports': ['error', serverOnlyImports] },
   },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts', 'supabase/**']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'coverage/**',
+    'next-env.d.ts',
+    '.lintstagedrc.json',
+  ]),
 ]);

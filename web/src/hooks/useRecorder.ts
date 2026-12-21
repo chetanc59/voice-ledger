@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { AppError } from '@/lib/errors';
+import { AppError } from '@voice-ledger/shared';
 import type { MicState } from '@/components/domain/MicButton';
 
 export interface UseRecorder {
