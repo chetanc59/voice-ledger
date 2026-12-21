@@ -1,0 +1,154 @@
+// Voice Ledger data model. Database names are snake_case via @map / @@map.
+// Rules Prisma cannot express (CHECK constraints, append-only and reversal triggers,
+// the balance function) live in prisma/migrations/*_ledger_rules/migration.sql.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+// Connection URLs are configured in prisma.config.ts (DIRECT_URL for the CLI)
+// and src/db/prisma.ts (DATABASE_URL for the app).
+datasource db {
+  provider = "postgresql"
+}
+
+enum ShopLanguage {
+  HI
+  EN
+
+  @@map("shop_language")
+}
+
+enum PartyKind {
+  CUSTOMER
+  SUPPLIER
+
+  @@map("party_kind")
+}
+
+enum EntryType {
+  CREDIT_GIVEN
+  PAYMENT_RECEIVED
+  SUPPLIER_PURCHASE
+  SUPPLIER_PAYMENT
+
+  @@map("entry_type")
+}
+
+enum EntrySource {
+  VOICE
+  TYPED
+  WHATSAPP
+
+  @@map("entry_source")
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Always stored lowercased (normalised by the shared zod schema).
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  refreshTokens RefreshToken[]
+  shop          Shop?
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  /// SHA-256 of the opaque token. The token itself is never stored.
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Shop {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// One shop per user for now.
+  ownerId   String       @unique @map("owner_id") @db.Uuid
+  name      String
+  language  ShopLanguage @default(HI)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner       User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  parties     Party[]
+  entries     LedgerEntry[]
+  voiceEvents VoiceEvent[]
+
+  @@map("shops")
+}
+
+model Party {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  shopId       String    @map("shop_id") @db.Uuid
+  name         String
+  nameVariants String[]  @default([]) @map("name_variants")
+  phone        String?
+  kind         PartyKind
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  shop    Shop          @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  entries LedgerEntry[]
+
+  /// Target of the composite FK from ledger_entries, so an entry's party is always in the same shop.
+  @@unique([id, shopId])
+  @@index([shopId, name])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "parties_name_trgm_idx")
+  @@map("parties")
+}
+
+model LedgerEntry {
+  id              String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  shopId          String      @map("shop_id") @db.Uuid
+  partyId         String      @map("party_id") @db.Uuid
+  type            EntryType
+  /// Integer paise. CHECK (amount_paise > 0 AND amount_paise <= 100000000) in SQL.
+  amountPaise     Int         @map("amount_paise")
+  note            String?
+  entryDate       DateTime    @map("entry_date") @db.Date
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  idempotencyKey  String      @map("idempotency_key")
+  /// Set on a reversal entry. Unique: an entry can be reversed once.
+  reversesEntryId String?     @unique @map("reverses_entry_id") @db.Uuid
+  source          EntrySource
+
+  shop          Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// Composite FK: the party must be in the same shop. Cascade only matters for the admin purge
+  /// (the append-only trigger blocks every other delete path).
+  party         Party        @relation(fields: [partyId, shopId], references: [id, shopId], onDelete: Cascade, onUpdate: NoAction)
+  reversesEntry LedgerEntry? @relation("Reversal", fields: [reversesEntryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reversedBy    LedgerEntry? @relation("Reversal")
+
+  @@unique([shopId, idempotencyKey])
+  @@index([shopId, partyId, entryDate])
+  @@map("ledger_entries")
+}
+
+/// Telemetry for the future voice pipeline. Table only; no endpoints yet.
+model VoiceEvent {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  shopId     String   @map("shop_id") @db.Uuid
+  transcript String
+  parsedJson Json?    @map("parsed_json")
+  confidence Float?
+  outcome    String
+  latencyMs  Int?     @map("latency_ms")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([shopId, createdAt])
+  @@map("voice_events")
+}
