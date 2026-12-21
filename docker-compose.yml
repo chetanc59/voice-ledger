@@ -1,0 +1,25 @@
+# Local Postgres for development and tests.
+#   docker compose up -d      -> postgres://voice_ledger:voice_ledger@localhost:5432
+# Databases: voice_ledger (dev) and voice_ledger_test (tests; created by docker/postgres/init.sql).
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voice_ledger
+      POSTGRES_PASSWORD: voice_ledger
+      POSTGRES_DB: voice_ledger
+    ports:
+      - '5432:5432'
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql/<major>/docker.
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U voice_ledger -d voice_ledger']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
