@@ -1,0 +1,16 @@
+@use 'abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+  padding-block: space(8);
+}
+
+.link {
+  @include focus-ring;
+
+  font-weight: var(--font-weight-medium);
+  color: color(primary, 700);
+}

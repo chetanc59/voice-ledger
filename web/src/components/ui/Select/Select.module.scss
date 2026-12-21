@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-width: 0;
+}
+
+.label {
+  font-size: font-size(sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.hidden {
+  @include visually-hidden;
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  @include transition(border-color);
+
+  width: 100%;
+  min-height: $touch-target-min;
+  padding: space(2) space(10) space(2) space(3);
+  border: var(--border-width-thin) solid var(--color-text-subtle);
+  border-radius: radius(md);
+  background-color: var(--color-surface);
+  font-size: font-size(md);
+  color: var(--color-text);
+  appearance: none;
+
+  &:focus-visible {
+    border-color: var(--color-focus-ring);
+    outline: $focus-ring-width solid var(--color-focus-ring);
+    outline-offset: 0;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: color(danger);
+  }
+
+  &:disabled {
+    background-color: var(--color-surface-muted);
+    cursor: not-allowed;
+  }
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: space(3);
+  width: size(icon-md);
+  height: size(icon-md);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.hint {
+  font-size: font-size(sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  font-size: font-size(sm);
+  font-weight: var(--font-weight-medium);
+  color: color(danger);
+}

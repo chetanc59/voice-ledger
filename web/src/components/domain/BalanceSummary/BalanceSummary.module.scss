@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(3);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-width: 0;
+
+  // AmountText can be wide; let it shrink on 360px screens.
+  > span:last-child {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+.label {
+  display: inline-flex;
+  gap: space(1);
+  align-items: center;
+  font-size: font-size(sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.icon {
+  width: size(icon-sm);
+  height: size(icon-sm);
+
+  [data-direction='receivable'] & {
+    color: color(receivable);
+  }
+
+  [data-direction='payable'] & {
+    color: color(payable);
+  }
+}

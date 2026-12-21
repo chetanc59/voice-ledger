@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.link {
+  @include touch-target;
+  @include focus-ring;
+
+  display: inline-flex;
+  align-items: center;
+  padding: space(2) space(4);
+  border-radius: radius(lg);
+  background-color: color(primary, 500);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-on-primary);
+  text-decoration: none;
+
+  &:hover {
+    background-color: color(primary, 600);
+  }
+}

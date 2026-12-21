@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+html {
+  font-family: var(--font-family-base);
+  font-size: 100%;
+}
+
+body {
+  font-size: font-size(md);
+  font-weight: var(--font-weight-regular);
+  line-height: line-height(normal);
+}
+
+// Devanagari has tall matras and conjuncts: give it more room.
+:lang(hi) body,
+body:lang(hi) {
+  line-height: line-height(relaxed);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: line-height(tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabularNums {
+  font-variant-numeric: tabular-nums;
+}

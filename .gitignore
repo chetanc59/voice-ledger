@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# production
+build/
+dist/
+
+# generated Prisma client (created by `prisma generate` on install)
+api/src/generated/
+
+# testing
+coverage/
+
+# env (never commit real values)
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.vercel
+

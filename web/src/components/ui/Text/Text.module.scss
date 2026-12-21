@@ -1,0 +1,98 @@
+@use 'abstracts' as *;
+
+%tones {
+  &[data-tone='default'] {
+    color: var(--color-text);
+  }
+
+  &[data-tone='muted'] {
+    color: var(--color-text-muted);
+  }
+
+  &[data-tone='subtle'] {
+    color: var(--color-text-subtle);
+  }
+
+  &[data-tone='primary'] {
+    color: color(primary, 700);
+  }
+
+  &[data-tone='danger'] {
+    color: color(danger);
+  }
+
+  &[data-tone='success'] {
+    color: color(success);
+  }
+
+  &[data-tone='inherit'] {
+    color: inherit;
+  }
+
+  &[data-align='start'] {
+    text-align: start;
+  }
+
+  &[data-align='center'] {
+    text-align: center;
+  }
+
+  &[data-align='end'] {
+    text-align: end;
+  }
+}
+
+.text {
+  @extend %tones;
+  @include text-style(md);
+
+  &[data-variant='bodyLarge'] {
+    @include text-style(lg);
+  }
+
+  &[data-variant='small'] {
+    @include text-style(sm);
+  }
+
+  &[data-variant='caption'] {
+    @include text-style(xs);
+  }
+
+  &[data-weight='regular'] {
+    font-weight: var(--font-weight-regular);
+  }
+
+  &[data-weight='medium'] {
+    font-weight: var(--font-weight-medium);
+  }
+
+  &[data-weight='bold'] {
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.heading {
+  @extend %tones;
+
+  font-weight: var(--font-weight-bold);
+
+  &[data-size='sm'] {
+    @include text-style(lg);
+  }
+
+  &[data-size='md'] {
+    @include text-style(xl);
+  }
+
+  &[data-size='lg'] {
+    @include text-style(2xl);
+  }
+
+  &[data-size='xl'] {
+    @include text-style(3xl);
+  }
+}
+
+.truncate {
+  @include truncate;
+}

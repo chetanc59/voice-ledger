@@ -1,0 +1,181 @@
+// Design tokens: the ONLY file allowed to contain raw colours, px values and other magic numbers.
+// `base/_css-vars.scss` emits every map below as CSS custom properties on :root.
+
+// ---------- Typography ----------
+// next/font exposes the loaded families as these CSS variables (see src/app/fonts.ts).
+$font-family-base:
+  var(--font-noto-sans), var(--font-noto-sans-devanagari), 'Noto Sans', 'Noto Sans Devanagari',
+  system-ui, sans-serif;
+
+$font-weights: (
+  regular: 400,
+  medium: 500,
+  bold: 700,
+);
+
+$font-sizes: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  md: 1rem,
+  lg: 1.125rem,
+  xl: 1.25rem,
+  2xl: 1.5rem,
+  3xl: 1.875rem,
+  4xl: 2.25rem,
+);
+
+$line-heights: (
+  tight: 1.25,
+  normal: 1.5,
+  relaxed: 1.7,
+);
+
+// ---------- Colours ----------
+// Palette: `(name: (shade: value))`. Single-value colours use the `base` shade,
+// emitted as `--color-<name>`; shaded colours become `--color-<name>-<shade>`.
+$colors: (
+  primary: (
+    50: #e6f4ef,
+    100: #c2e4d8,
+    500: #0b6e4f,
+    600: #095a41,
+    700: #074533,
+  ),
+  accent: (
+    500: #f59e0b,
+  ),
+  receivable: (
+    base: #1b7f3b,
+  ),
+  payable: (
+    base: #c0392b,
+  ),
+  success: (
+    base: #2e7d32,
+  ),
+  warning: (
+    base: #b7791f,
+  ),
+  danger: (
+    base: #c62828,
+  ),
+  info: (
+    base: #1d4ed8,
+  ),
+  neutral: (
+    0: #fff,
+    50: #f8f9fa,
+    100: #f1f3f5,
+    200: #e5e7eb,
+    300: #d1d5db,
+    500: #6b7280,
+    700: #374151,
+    900: #111827,
+  ),
+);
+
+// Semantic aliases point at palette variables, so a future `[data-theme='dark']`
+// block only has to re-point these (or the palette) without touching components.
+// Every text/background pair here is checked against WCAG AA (see README).
+$semantic-colors: (
+  bg: var(--color-neutral-50),
+  surface: var(--color-neutral-0),
+  surface-muted: var(--color-neutral-100),
+  text: var(--color-neutral-900),
+  text-muted: var(--color-neutral-700),
+  text-subtle: var(--color-neutral-500),
+  text-on-primary: var(--color-neutral-0),
+  text-on-accent: var(--color-neutral-900),
+  border: var(--color-neutral-300),
+  border-subtle: var(--color-neutral-200),
+  focus-ring: var(--color-info),
+  overlay: rgb(17 24 39 / 50%),
+);
+
+// ---------- Spacing (4px base) ----------
+$spacing: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.25rem,
+  6: 1.5rem,
+  8: 2rem,
+  10: 2.5rem,
+  12: 3rem,
+  16: 4rem,
+);
+
+// ---------- Shape ----------
+$radii: (
+  sm: 0.25rem,
+  md: 0.5rem,
+  lg: 0.75rem,
+  xl: 1rem,
+  full: 9999px,
+);
+
+$border-widths: (
+  thin: 1px,
+  thick: 2px,
+);
+
+$shadows: (
+  sm: 0 1px 2px rgb(17 24 39 / 6%),
+  md: (
+    0 2px 6px rgb(17 24 39 / 8%),
+    0 1px 2px rgb(17 24 39 / 6%),
+  ),
+  lg: (
+    0 10px 24px rgb(17 24 39 / 12%),
+    0 2px 6px rgb(17 24 39 / 6%),
+  ),
+);
+
+$z-indices: (
+  base: 0,
+  nav: 100,
+  modal: 200,
+  toast: 300,
+);
+
+// ---------- Motion ----------
+$durations: (
+  fast: 120ms,
+  base: 200ms,
+  slow: 320ms,
+);
+$easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+// ---------- Sizing and layout ----------
+$touch-target-min: 3rem; // 48px
+$content-max-width: 40rem;
+
+$sizes: (
+  touch-target: $touch-target-min,
+  icon-sm: 1rem,
+  icon-md: 1.25rem,
+  icon-lg: 1.5rem,
+  avatar: 2.5rem,
+  mic: 4.5rem,
+  // 72px
+  mic-lg: 6rem,
+  bottom-nav: 4rem,
+  page-header: 3.5rem,
+  modal-max-width: 32rem,
+  toast-max-width: 24rem,
+);
+
+$focus-ring-width: 3px;
+$focus-ring-offset: 2px;
+
+// Mobile-first breakpoints (min-width).
+$breakpoints: (
+  sm: 30rem,
+  md: 48rem,
+  lg: 64rem,
+);
+
+// Size of the 1px clip box used by the visually-hidden pattern.
+$hairline: 1px;

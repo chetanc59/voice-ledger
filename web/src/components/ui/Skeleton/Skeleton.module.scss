@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+.root {
+  display: block;
+  width: 100%;
+  background-color: var(--color-border-subtle);
+  border-radius: radius(md);
+
+  @include motion-safe {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  &[data-shape='text'] {
+    height: 1em;
+    border-radius: radius(sm);
+  }
+
+  &[data-shape='rect'] {
+    height: size(mic);
+  }
+
+  &[data-shape='circle'] {
+    width: size(avatar);
+    height: size(avatar);
+    border-radius: radius(full);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

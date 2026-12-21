@@ -1,0 +1,65 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a colour token (color(), var(--color-*)) instead of a hex value."
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "message": "Use a colour token instead of a named colour."
+      }
+    ],
+    "unit-disallowed-list": [
+      ["px"],
+      {
+        "message": "Use rem tokens (space(), font-size(), $sizes) instead of px."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(font-size|line-height|letter-spacing)$/": ["/\\d(px|r?em)\\b/"],
+        "/^(margin|padding)(-.+)?$/": ["/\\d(px|r?em)\\b/"],
+        "/^(gap|row-gap|column-gap|inset|inset-.+|top|right|bottom|left)$/": ["/\\d(px|r?em)\\b/"],
+        "/^border(-.+)?-radius$/": ["/\\d(px|r?em)\\b/"]
+      },
+      {
+        "message": "Use a token (space(), font-size(), var(--radius-*), ...) instead of a raw value."
+      }
+    ],
+    "selector-class-pattern": [
+      "^[a-z][a-zA-Z0-9]*$",
+      {
+        "message": "Use camelCase class names so they map to styles.className in CSS Modules."
+      }
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["global"]
+      }
+    ],
+    "media-feature-range-notation": "prefix",
+    "scss/function-no-unknown": [
+      true,
+      {
+        "ignoreFunctions": ["space", "color", "font-size", "line-height", "radius", "z", "size"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/abstracts/_tokens.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "unit-disallowed-list": null,
+        "declaration-property-value-disallowed-list": null,
+        "scss/dollar-variable-empty-line-before": null
+      }
+    }
+  ]
+}

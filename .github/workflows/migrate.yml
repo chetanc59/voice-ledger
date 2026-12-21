@@ -1,0 +1,34 @@
+name: Migrate database
+
+# Manual only. Applies pending Prisma migrations to the database in the DIRECT_URL secret
+# (Neon's direct, non-pooled connection string). Migrations never run during Vercel builds.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-database
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile --filter api...
+
+      - name: prisma migrate deploy
+        run: pnpm --filter api prisma migrate deploy
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}

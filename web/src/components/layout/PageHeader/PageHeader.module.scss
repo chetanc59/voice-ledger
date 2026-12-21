@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: z(nav);
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+}
+
+.inner {
+  display: flex;
+  gap: space(2);
+  align-items: center;
+  max-width: $content-max-width;
+  min-height: size(page-header);
+  padding: space(2) space(4);
+  margin-inline: auto;
+}
+
+.back {
+  @include touch-target;
+  @include focus-ring;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(-1 * #{space(3)});
+  border-radius: radius(full);
+  color: var(--color-text);
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  svg {
+    width: size(icon-lg);
+    height: size(icon-lg);
+  }
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include text-style(xl);
+  @include truncate;
+}
+
+.subtitle {
+  @include truncate;
+
+  font-size: font-size(sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: space(1);
+}

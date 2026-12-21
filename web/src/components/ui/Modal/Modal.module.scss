@@ -1,0 +1,91 @@
+@use 'abstracts' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: z(modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--color-overlay);
+
+  @include motion-safe {
+    animation: fade-in var(--duration-base) var(--easing-standard);
+  }
+
+  @include breakpoint-up(md) {
+    align-items: center;
+    padding: space(6);
+  }
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  width: 100%;
+  max-height: 90dvh;
+  padding: space(4) space(4) calc(#{space(4)} + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-radius: radius(xl) radius(xl) 0 0;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+
+  &:focus {
+    outline: none;
+  }
+
+  @include motion-safe {
+    animation: slide-up var(--duration-slow) var(--easing-standard);
+  }
+
+  @include breakpoint-up(md) {
+    max-width: size(modal-max-width);
+    padding: space(6);
+    border-radius: radius(xl);
+
+    @include motion-safe {
+      animation-name: fade-in;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  gap: space(2);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.title {
+  @include text-style(xl);
+
+  padding-top: space(2);
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: space(2);
+
+  @include breakpoint-up(sm) {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}

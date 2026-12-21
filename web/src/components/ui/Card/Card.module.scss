@@ -1,0 +1,39 @@
+@use 'abstracts' as *;
+
+.root {
+  min-width: 0;
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: radius(xl);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  &[data-padding='none'] {
+    padding: 0;
+  }
+
+  &[data-padding='sm'] {
+    padding: space(3);
+  }
+
+  &[data-padding='md'] {
+    padding: space(4);
+  }
+
+  &[data-padding='lg'] {
+    padding: space(6);
+  }
+
+  &[data-elevation='raised'] {
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+  }
+
+  &[data-tone='muted'] {
+    background-color: var(--color-surface-muted);
+  }
+
+  &[data-tone='primary'] {
+    border-color: color(primary, 100);
+    background-color: color(primary, 50);
+  }
+}
