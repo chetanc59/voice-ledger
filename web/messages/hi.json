@@ -22,7 +22,8 @@
     "micError": "आवाज़ नहीं सुनाई दी। फिर से दबाएँ",
     "emptyTitle": "अभी कोई एंट्री नहीं",
     "emptyDescription": "ऐसे बोलें: “रमेश को 500 का माल उधार दिया”।",
-    "voiceComingSoon": "बोलकर एंट्री अगले अपडेट में आएगी।"
+    "voiceComingSoon": "बोलकर एंट्री अगले अपडेट में आएगी।",
+    "summaryFailed": "बैलेंस लोड नहीं हो सका।"
   },
   "balance": {
     "title": "बैलेंस",
@@ -44,18 +45,36 @@
     "languages": {
       "en": "English (अंग्रेज़ी)",
       "hi": "हिन्दी"
-    }
+    },
+    "account": "खाता",
+    "signedInAs": "{email} से साइन इन",
+    "logout": "साइन आउट"
   },
   "auth": {
-    "title": "वॉइस लेजर में आपका स्वागत है",
-    "subtitle": "साइन इन करें ताकि आपका खाता हर फ़ोन पर सुरक्षित रहे।",
-    "google": "Google से जारी रखें",
-    "or": "या",
+    "title": "फिर से स्वागत है",
+    "subtitle": "अपनी दुकान के खाते में साइन इन करें।",
     "emailLabel": "ईमेल",
-    "emailHint": "हम आपको साइन-इन लिंक ईमेल करेंगे।",
     "emailInvalid": "सही ईमेल पता डालें।",
-    "sendLink": "साइन-इन लिंक भेजें",
-    "notAvailable": "साइन-इन अभी उपलब्ध नहीं है।"
+    "passwordLabel": "पासवर्ड",
+    "passwordHint": "कम से कम 8 अक्षर।",
+    "passwordRequired": "अपना पासवर्ड डालें।",
+    "passwordTooShort": "कम से कम 8 अक्षर रखें।",
+    "signIn": "साइन इन करें",
+    "noAccount": "वॉइस लेजर पर नए हैं?",
+    "createAccount": "खाता बनाएँ",
+    "registerTitle": "अपना खाता बनाएँ",
+    "registerSubtitle": "हर दुकान का एक खाता। आपका हिसाब सिर्फ़ आपके पास रहता है।",
+    "shopNameLabel": "दुकान का नाम",
+    "shopNameHint": "जैसे ग्राहक जानते हैं, जैसे शर्मा जनरल स्टोर।",
+    "shopNameRequired": "अपनी दुकान का नाम डालें।",
+    "register": "खाता बनाएँ",
+    "haveAccount": "पहले से खाता है?",
+    "signInInstead": "साइन इन करें",
+    "errorInvalidCredentials": "ईमेल या पासवर्ड गलत है।",
+    "errorEmailTaken": "इस ईमेल से खाता पहले से है। साइन इन करें।",
+    "errorRateLimited": "बहुत ज़्यादा कोशिशें। कुछ मिनट रुककर फिर कोशिश करें।",
+    "errorNetwork": "सर्वर से जुड़ नहीं पाए। अपना इंटरनेट देखें।",
+    "errorGeneric": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
   },
   "errors": {
     "notFoundTitle": "पेज नहीं मिला",
@@ -63,6 +82,15 @@
     "goHome": "होम पर जाएँ",
     "genericTitle": "कुछ गड़बड़ हो गई",
     "genericDescription": "कृपया फिर से कोशिश करें। आपकी सेव की गई एंट्री सुरक्षित हैं।",
+    "retry": "फिर से कोशिश करें"
+  },
+  "session": {
+    "checking": "आपका सेशन जाँच रहे हैं…",
+    "setupTitle": "अपनी दुकान बनाएँ",
+    "setupSubtitle": "खाता शुरू करने के लिए दुकान का नाम डालें।",
+    "createShop": "दुकान बनाएँ",
+    "loadFailedTitle": "आपका खाता लोड नहीं हो सका",
+    "loadFailedDescription": "इंटरनेट देखें और फिर से कोशिश करें।",
     "retry": "फिर से कोशिश करें"
   }
 }

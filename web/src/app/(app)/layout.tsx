@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { BottomNav } from '@/components/layout/BottomNav';
+import { SessionGate } from './session';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const t = await getTranslations('nav');
@@ -20,7 +21,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         />
       }
     >
-      {children}
+      <SessionGate>{children}</SessionGate>
     </AppShell>
   );
 }

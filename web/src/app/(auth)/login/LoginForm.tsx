@@ -1,62 +1,87 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail } from 'lucide-react';
+import { LogIn } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Stack } from '@/components/ui/Stack';
-import { useToast } from '@/components/ui/Toast';
-import styles from './page.module.scss';
+import { Text } from '@/components/ui/Text';
+import { api } from '@/lib/api-client';
+import { authErrorKey } from '@/lib/auth-errors';
 
-/** Placeholder sign-in UI. Auth flows (Google, magic link) are wired in the auth phase. */
-export function LoginForm() {
+export function LoginForm({ next }: { next: string }) {
   const t = useTranslations('auth');
-  const { show } = useToast();
+  const router = useRouter();
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const schema = useMemo(() => z.object({ email: z.email(t('emailInvalid')) }), [t]);
+  const schema = useMemo(
+    () =>
+      z.object({
+        email: z
+          .string()
+          .trim()
+          .pipe(z.email(t('emailInvalid'))),
+        password: z.string().min(1, t('passwordRequired')),
+      }),
+    [t],
+  );
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '' },
+    defaultValues: { email: '', password: '' },
   });
 
-  const notAvailable = () => show({ message: t('notAvailable'), tone: 'info' });
+  const onSubmit = handleSubmit(async (values) => {
+    setFormError(null);
+    try {
+      await api.auth.login(values);
+      router.replace(next);
+    } catch (error) {
+      setFormError(t(authErrorKey(error)));
+    }
+  });
 
   return (
-    <Stack gap={4}>
-      <Button variant="secondary" size="lg" fullWidth onClick={notAvailable}>
-        {t('google')}
-      </Button>
-      <div className={styles.divider}>{t('or')}</div>
-      <form noValidate onSubmit={handleSubmit(notAvailable)}>
-        <Stack gap={4}>
-          <Input
-            label={t('emailLabel')}
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            hint={t('emailHint')}
-            error={errors.email?.message}
-            {...register('email')}
-          />
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={isSubmitting}
-            startIcon={<Mail aria-hidden />}
-          >
-            {t('sendLink')}
-          </Button>
-        </Stack>
-      </form>
-    </Stack>
+    <form noValidate onSubmit={onSubmit}>
+      <Stack gap={4}>
+        <Input
+          label={t('emailLabel')}
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          error={errors.email?.message}
+          {...register('email')}
+        />
+        <Input
+          label={t('passwordLabel')}
+          type="password"
+          autoComplete="current-password"
+          error={errors.password?.message}
+          {...register('password')}
+        />
+        {formError && (
+          <Text role="alert" tone="danger" weight="medium">
+            {formError}
+          </Text>
+        )}
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          loading={isSubmitting}
+          startIcon={<LogIn aria-hidden />}
+        >
+          {t('signIn')}
+        </Button>
+      </Stack>
+    </form>
   );
 }

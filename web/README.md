@@ -1,133 +1,65 @@
-# Voice Ledger
+# Voice Ledger: web
 
-A voice-first shop ledger (khata) for Indian shopkeepers. The owner says one sentence in Hindi,
-Hinglish or English ("Ramesh ko 500 ka maal udhaar diya"), checks a confirmation card and taps
-confirm. The entry is then saved in an append-only ledger.
-
-**Status: scaffold only.** This repository holds the tooling, design system, reusable components,
-placeholder screens and empty backend skeleton. Voice recording, speech-to-text, the LLM parser,
-the database schema, auth flows and ledger logic come in later phases.
+The Next.js front end of Voice Ledger: a mobile-first PWA for Indian shopkeepers. This guide covers
+the web app's design system and component conventions. For running the whole project (web + api +
+database), see the [root README](../README.md).
 
 ## Stack
 
-| Area      | Choice                                                                                 |
-| --------- | -------------------------------------------------------------------------------------- |
-| App       | Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict)                      |
-| Styling   | SCSS Modules + global SCSS design tokens (no Tailwind, no CSS-in-JS)                   |
-| Forms     | react-hook-form + zod (`@hookform/resolvers`)                                          |
-| i18n      | next-intl, English + Hindi, locale in the `NEXT_LOCALE` cookie (no URL prefix)         |
-| Fonts     | `next/font/google`: Noto Sans + Noto Sans Devanagari                                   |
-| Icons     | lucide-react                                                                           |
-| Backend   | Route Handlers + Server Actions in the same app                                        |
-| Data/auth | Supabase (`@supabase/ssr`), Row Level Security per user                                |
-| Adapters  | Speech-to-text: Sarvam. Entry parser: Anthropic SDK (both stubs for now)               |
-| Tooling   | pnpm, ESLint, Prettier, Stylelint, Vitest + React Testing Library, Husky + lint-staged |
-| CI / host | GitHub Actions, Vercel                                                                 |
+| Area    | Choice                                                                         |
+| ------- | ------------------------------------------------------------------------------ |
+| App     | Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict)              |
+| Styling | SCSS Modules + global SCSS design tokens (no Tailwind, no CSS-in-JS)           |
+| Forms   | react-hook-form + zod (`@hookform/resolvers`)                                  |
+| i18n    | next-intl, English + Hindi, locale in the `NEXT_LOCALE` cookie (no URL prefix) |
+| Fonts   | `next/font/google`: Noto Sans + Noto Sans Devanagari                           |
+| Icons   | lucide-react                                                                   |
+| Data    | The Express API (`../api`), reached through `src/lib/api-client.ts`            |
+| Tests   | Vitest + React Testing Library                                                 |
 
-## Setup
+## Talking to the API
 
-Requirements: **Node 26 (current LTS, see `.nvmrc`)** and **pnpm 12** (pinned in `packageManager`).
+- `next.config.ts` rewrites `/api/:path*` to `${API_URL}/api/:path*`. The browser only ever talks
+  to the web origin, so the refresh cookie (`httpOnly`, `SameSite=Lax`, `Path=/api/auth`) is
+  first-party and no CORS is needed.
+- `src/lib/api-client.ts` is a small typed fetch wrapper. The access token is kept in memory only.
+  On a 401 the client refreshes once (shared by concurrent calls) and retries. Every error
+  response becomes the shared `AppError` (`code`, `message`, `details`, `status`).
+- `(app)` routes are wrapped in `SessionGate` (`src/app/(app)/session.tsx`). It calls `GET /api/me`,
+  redirects to `/login?next=…` on 401, and shows a create-shop form when the user has no shop yet.
+- Request and response types and zod schemas come from `@voice-ledger/shared`.
 
-```bash
-corepack enable          # or: npm i -g pnpm@12
-pnpm install             # also installs the git hooks (husky)
-cp .env.example .env.local
-pnpm dev                 # http://localhost:3000
-```
-
-`package.json` also has `devEngines.runtime` set to Node 26 with `onFail: download`, so pnpm
-downloads and uses Node 26 for this project's scripts even when your global Node is older.
-
-Every placeholder route works without any environment variables. Values are validated with zod
-**when first used** (see `src/lib/env.ts`), and a missing or invalid variable fails with a message
-that lists each problem.
-
-### Environment variables
-
-| Name                            | Where  | Purpose                                        |
-| ------------------------------- | ------ | ---------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`      | public | Supabase project URL                           |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Anon key (RLS applies)                         |
-| `SUPABASE_SERVICE_ROLE_KEY`     | server | Bypasses RLS. Only `src/lib/supabase/admin.ts` |
-| `SARVAM_API_KEY`                | server | Speech-to-text                                 |
-| `ANTHROPIC_API_KEY`             | server | LLM entry parser                               |
-| `PARSE_MODEL`                   | server | Claude model id for parsing                    |
-| `DAILY_STT_MINUTES_CAP`         | server | Per-shop daily speech-to-text cap (minutes)    |
-| `DAILY_LLM_CALLS_CAP`           | server | Per-shop daily parser call cap                 |
-
-Server values are read only through `getServerEnv()` in `src/lib/env.server.ts`, which imports
-`server-only`. Importing it from a client component fails the build. Never commit `.env*` files
-other than `.env.example`.
-
-### Supabase (local)
-
-`supabase/` was generated by `supabase init` (Supabase CLI 3 writes `config.jsonc`). Migrations
-and `seed.sql` are empty for now.
-
-```bash
-pnpm dlx supabase start      # needs Docker
-```
-
-## Scripts
-
-| Script              | What it does                               |
-| ------------------- | ------------------------------------------ |
-| `pnpm dev`          | Dev server                                 |
-| `pnpm build`        | Production build                           |
-| `pnpm start`        | Serve the production build                 |
-| `pnpm lint`         | ESLint (Next core-web-vitals + TypeScript) |
-| `pnpm stylelint`    | Stylelint on all SCSS (enforces tokens)    |
-| `pnpm typecheck`    | `tsc --noEmit`                             |
-| `pnpm test`         | Vitest, once                               |
-| `pnpm test:watch`   | Vitest in watch mode                       |
-| `pnpm format`       | Prettier write                             |
-| `pnpm format:check` | Prettier check                             |
-
-The pre-commit hook runs ESLint, Stylelint and Prettier on staged files. CI
-(`.github/workflows/ci.yml`) runs install, lint, stylelint, typecheck, test and build.
+Env: `API_URL` (see `.env.example`). Locally it defaults to `http://localhost:4000`. On Vercel the
+build fails if it is not set.
 
 ## Routes
 
-| Route             | What it is                                                     |
-| ----------------- | -------------------------------------------------------------- |
-| `/`               | Home: balance summary, mic button, empty state                 |
-| `/parties`        | Parties list (empty state)                                     |
-| `/parties/[id]`   | Party detail (empty state)                                     |
-| `/settings`       | Language switch (English / हिन्दी)                              |
-| `/login`          | Sign-in placeholder (Google + email form, not wired)           |
-| `/dev/ui`         | Component showcase. 404 when `NODE_ENV=production`             |
-| `GET /api/health` | `{ "ok": true }`                                               |
-| `/api/voice`      | 501 JSON (`NOT_IMPLEMENTED`)                                   |
-| `/api/entries`    | 501 JSON. `POST` already validates its body (422 on bad input) |
+| Route           | What it is                                              |
+| --------------- | ------------------------------------------------------- |
+| `/login`        | Email + password sign in                                |
+| `/register`     | Create account + shop                                   |
+| `/`             | Home: balances from `GET /api/summary`, mic placeholder |
+| `/parties`      | Parties (placeholder)                                   |
+| `/parties/[id]` | Party detail (placeholder)                              |
+| `/settings`     | Language switch, sign out                               |
+| `/dev/ui`       | Component showcase. 404 when `NODE_ENV=production`      |
 
 ## Folder structure
 
 ```
-.github/workflows/ci.yml     CI pipeline
 messages/{en,hi}.json        UI strings (same keys; a test enforces this)
 public/                      manifest.webmanifest, icons/ (192, 512)
-supabase/                    config.jsonc, migrations/, seed.sql
 src/
-  app/                       routes (see above), layout.tsx, fonts.ts, error/not-found
-    (app)/                   signed-in area with AppShell + BottomNav
-    (auth)/login/            sign-in placeholder
-    api/                     route handlers (all use handleRoute)
+  app/                       routes, layout.tsx, fonts.ts, error/not-found
+    (app)/                   signed-in area: SessionGate, AppShell + BottomNav
+    (auth)/login, register   auth screens
     dev/ui/                  component showcase
   components/
     ui/                      generic building blocks, no business words
     domain/                  ledger-specific (MicButton, AmountText, ...)
     layout/                  AppShell, BottomNav, PageHeader
-  styles/
-    abstracts/               _tokens, _functions, _mixins, _index (no CSS output)
-    base/                    _css-vars (emits :root vars), _reset, _typography
-    global.scss              imported once in app/layout.tsx
-  lib/                       env, money, cn, errors, supabase/{server,client,admin}
-  server/                    server-only: never import from client code (ESLint enforces it)
-    adapters/stt|llm/        interfaces + stub implementations + factory
-    http/handle-route.ts     shared route wrapper (zod input, AppError -> JSON)
-    repositories/            data access stubs
-    services/                use-case stubs
-    schemas/                 zod schemas shared by routes (entry, party)
+  styles/                    design tokens (abstracts/), base styles, global.scss
+  lib/                       api-client, auth-errors, cn
   hooks/useRecorder.ts       recording hook stub
   i18n/                      config, request config (cookie), setLocale server action
   types/                     global type augmentation (next-intl messages)
@@ -136,14 +68,9 @@ src/
 
 ## Conventions
 
-- **Money is integer paise.** Use `src/lib/money.ts` (`formatInr`, `parseRupeesToPaise`,
-  `paiseToRupees`). It never uses floating-point arithmetic and rejects negative values.
-  Direction (will get / will give) is carried separately, never as a sign.
-- **API errors** have the shape `{ error: { code, message, details? } }`. Throw `AppError(code)`.
-  `handleRoute` maps it to the right status and hides unexpected errors (logged server-side,
-  generic 500 to the client, no stack traces).
-- **No hardcoded text in components.** Labels come from props or next-intl. Pages pass translated
-  strings down.
+- **Money is integer paise.** Use `formatInr`, `parseRupeesToPaise` and `paiseToRupees` from
+  `@voice-ledger/shared`. They never use floating-point arithmetic.
+- **No hardcoded text in components.** Labels come from props or next-intl.
 
 ## Design system
 

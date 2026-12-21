@@ -8,17 +8,9 @@
   padding-block: space(8);
 }
 
-.divider {
-  display: flex;
-  gap: space(3);
-  align-items: center;
-  font-size: font-size(sm);
-  color: var(--color-text-muted);
+.link {
+  @include focus-ring;
 
-  &::before,
-  &::after {
-    flex: 1;
-    content: '';
-    border-top: var(--border-width-thin) solid var(--color-border);
-  }
+  font-weight: var(--font-weight-medium);
+  color: color(primary, 700);
 }

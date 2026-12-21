@@ -2,7 +2,9 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { Container } from '@/components/ui/Container';
+import { AccountCard } from './AccountCard';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { Stack } from '@/components/ui/Stack';
 import styles from './page.module.scss';
 
 export async function generateMetadata() {
@@ -16,9 +18,14 @@ export default async function SettingsPage() {
     <>
       <PageHeader title={t('title')} />
       <Container className={styles.content}>
-        <Card>
-          <LanguageSwitcher current={locale} />
-        </Card>
+        <Stack gap={4}>
+          <Card>
+            <LanguageSwitcher current={locale} />
+          </Card>
+          <Card>
+            <AccountCard />
+          </Card>
+        </Stack>
       </Container>
     </>
   );

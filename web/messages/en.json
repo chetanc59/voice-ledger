@@ -22,7 +22,8 @@
     "micError": "Could not hear that. Tap to try again",
     "emptyTitle": "No entries yet",
     "emptyDescription": "Say something like “Ramesh ko 500 ka maal udhaar diya”.",
-    "voiceComingSoon": "Voice entry arrives in the next update."
+    "voiceComingSoon": "Voice entry arrives in the next update.",
+    "summaryFailed": "Could not load balances."
   },
   "balance": {
     "title": "Balance",
@@ -44,18 +45,36 @@
     "languages": {
       "en": "English",
       "hi": "हिन्दी (Hindi)"
-    }
+    },
+    "account": "Account",
+    "signedInAs": "Signed in as {email}",
+    "logout": "Sign out"
   },
   "auth": {
-    "title": "Welcome to Voice Ledger",
-    "subtitle": "Sign in to keep your ledger safe on every phone.",
-    "google": "Continue with Google",
-    "or": "or",
+    "title": "Welcome back",
+    "subtitle": "Sign in to your shop's ledger.",
     "emailLabel": "Email",
-    "emailHint": "We will email you a sign-in link.",
     "emailInvalid": "Enter a valid email address.",
-    "sendLink": "Send sign-in link",
-    "notAvailable": "Sign-in is not available yet."
+    "passwordLabel": "Password",
+    "passwordHint": "At least 8 characters.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "signIn": "Sign in",
+    "noAccount": "New to Voice Ledger?",
+    "createAccount": "Create an account",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "One account per shop. Your ledger stays private to you.",
+    "shopNameLabel": "Shop name",
+    "shopNameHint": "As customers know it, e.g. Sharma General Store.",
+    "shopNameRequired": "Enter your shop's name.",
+    "register": "Create account",
+    "haveAccount": "Already have an account?",
+    "signInInstead": "Sign in",
+    "errorInvalidCredentials": "Email or password is incorrect.",
+    "errorEmailTaken": "An account with this email already exists. Sign in instead.",
+    "errorRateLimited": "Too many attempts. Wait a few minutes and try again.",
+    "errorNetwork": "Could not reach the server. Check your connection.",
+    "errorGeneric": "Something went wrong. Please try again."
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -63,6 +82,15 @@
     "goHome": "Go to home",
     "genericTitle": "Something went wrong",
     "genericDescription": "Please try again. Your saved entries are safe.",
+    "retry": "Try again"
+  },
+  "session": {
+    "checking": "Checking your session…",
+    "setupTitle": "Create your shop",
+    "setupSubtitle": "Give your shop a name to start your ledger.",
+    "createShop": "Create shop",
+    "loadFailedTitle": "Could not load your account",
+    "loadFailedDescription": "Check your connection and try again.",
     "retry": "Try again"
   }
 }
