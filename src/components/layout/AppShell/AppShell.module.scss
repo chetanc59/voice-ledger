@@ -1,0 +1,19 @@
+@use 'abstracts' as *;
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  &[data-has-nav] {
+    padding-bottom: calc(#{size(bottom-nav)} + env(safe-area-inset-bottom));
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}

@@ -1,0 +1,18 @@
+@use 'abstracts' as *;
+
+.transcript {
+  padding: space(2) space(3);
+  border-left: var(--border-width-thick) solid color(primary, 100);
+  border-radius: 0 radius(md) radius(md) 0;
+  background-color: var(--color-surface-muted);
+}
+
+.prefix {
+  font-weight: var(--font-weight-medium);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(3);
+}

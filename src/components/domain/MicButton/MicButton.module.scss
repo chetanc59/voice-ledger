@@ -1,0 +1,107 @@
+@use 'abstracts' as *;
+
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: space(3);
+  align-items: center;
+}
+
+.button {
+  @include focus-ring;
+  @include transition(background-color, transform, box-shadow);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: size(mic);
+  height: size(mic);
+  padding: 0;
+  border: 0;
+  border-radius: radius(full);
+  background-color: color(primary, 500);
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-lg);
+  touch-action: manipulation;
+
+  &[data-size='lg'] {
+    width: size(mic-lg);
+    height: size(mic-lg);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: color(primary, 600);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  &[data-state='recording'] {
+    background-color: color(payable);
+
+    // Expanding ring while listening. Static under reduced motion.
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      border: var(--border-width-thick) solid color(payable);
+      border-radius: inherit;
+      opacity: 0.6;
+
+      @include motion-safe {
+        animation: pulse 1.4s var(--easing-standard) infinite;
+      }
+    }
+  }
+
+  &[data-state='processing'] {
+    cursor: progress;
+    background-color: color(primary, 700);
+
+    .icon {
+      @include motion-safe {
+        animation: spin 900ms linear infinite;
+      }
+    }
+  }
+
+  &[data-state='error'] {
+    background-color: color(danger);
+  }
+}
+
+.icon {
+  width: 40%;
+  height: 40%;
+}
+
+.caption {
+  font-size: font-size(md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  text-align: center;
+
+  &[data-state='error'] {
+    color: color(danger);
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

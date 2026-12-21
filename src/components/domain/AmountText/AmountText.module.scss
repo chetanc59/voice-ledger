@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.root {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+
+  &[data-direction='receivable'] {
+    color: color(receivable);
+  }
+
+  &[data-direction='payable'] {
+    color: color(payable);
+  }
+
+  &[data-direction='neutral'] {
+    color: var(--color-text);
+  }
+
+  &[data-size='sm'] {
+    @include text-style(sm);
+  }
+
+  &[data-size='md'] {
+    @include text-style(md);
+  }
+
+  &[data-size='lg'] {
+    @include text-style(xl);
+  }
+
+  &[data-size='xl'] {
+    @include text-style(3xl);
+  }
+}
