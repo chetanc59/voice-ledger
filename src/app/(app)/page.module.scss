@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.content {
+  padding-block: space(4) space(8);
+}
+
+.mic {
+  display: flex;
+  justify-content: center;
+  padding-block: space(6);
+}

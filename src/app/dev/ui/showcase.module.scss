@@ -1,0 +1,50 @@
+@use 'abstracts' as *;
+
+.page {
+  padding-block: space(6) space(16);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  padding-block: space(6);
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: space(2);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  font-size: font-size(xs);
+}
+
+.chip {
+  height: size(touch-target);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: radius(md);
+}
+
+.list {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: radius(xl);
+  background-color: var(--color-surface);
+}
+
+.navPreview {
+  position: relative;
+  height: size(bottom-nav);
+
+  > nav {
+    position: absolute;
+  }
+}

@@ -1,0 +1,24 @@
+@use 'abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+  padding-block: space(8);
+}
+
+.divider {
+  display: flex;
+  gap: space(3);
+  align-items: center;
+  font-size: font-size(sm);
+  color: var(--color-text-muted);
+
+  &::before,
+  &::after {
+    flex: 1;
+    content: '';
+    border-top: var(--border-width-thin) solid var(--color-border);
+  }
+}
